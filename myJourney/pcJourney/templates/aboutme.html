@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me</title>
+    <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>👩‍💻 About Me</h1>
+        <nav>
+            <a href="{% url 'index' %}">Home</a> |
+            <a href="{% url 'about' %}">About Me</a>
+        </nav>
+    </header>
+
+    <main>
+        {% if about %}
+        <section class="profile-section">
+            <!-- Profile Image -->
+            <div class="profile-img-container">
+                <img src="{% static 'images/profile.jpg' %}" alt="{{ about.name }} Profile Picture" class="profile-img">
+            </div>
+
+            <h2>{{ about.name }}</h2>
+            <p><strong>Intro:</strong> {{ about.short_intro }}</p>
+            <p>{{ about.description }}</p>
+            <p><strong>Hobbies:</strong> {{ about.hobbies }}</p>
+            <p><strong>Email:</strong> {{ about.email }}</p>
+        </section>
+        {% else %}
+            <p>No profile information yet. Please add one in the admin panel.</p>
+        {% endif %}
+
+        <!-- Hardcoded Additional Info -->
+        <section class="additional-info">
+            <h3>🎓 Education</h3>
+            <p>Bachelor’s in ICT, Samtse College of Education (2023 – 2027)</p>
+            <p>High Arts, Bartsham Central School (2019 – 2022)</p>
+
+            <h3>💡 Skills</h3>
+            <p>Python, Django, HTML, CSS, SQLite, Git & GitHub</p>
+
+            <h3>🏆 Achievements</h3>
+            <p>Completed Django Lab project successfully</p>
+            <p>Built a personal learning journey website</p>
+            <p>Participated in university-level coding competitions</p>
+
+            <h3>🎯 Goals</h3>
+            <p>Master full-stack development, learn React/Vue, contribute to open-source, build a portfolio</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© {{ current_year }} My Learning Journey | Built with ❤️ using Django</p>
+    </footer>
+</body>
+</html>

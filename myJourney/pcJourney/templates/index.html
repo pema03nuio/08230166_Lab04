@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Learning Journey</title>
+    <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>🌱 My Learning Journey in Web Development</h1>
+        <nav>
+            <a href="{% url 'index' %}">Home</a> |
+            <a href="{% url 'about' %}">About Me</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Learning Journey Table -->
+        <section class="journey-section">
+            <h2>Learning Journey Entries</h2>
+            {% if journeys %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Content</th>
+                        <th>Created On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for journey in journeys %}
+                    <tr>
+                        <td>{{ journey.title }}</td>
+                        <td>{{ journey.content }}</td>
+                       <td>{{ journey.date_created|date:"F j, Y" }}</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <p>No journey entries found. Add one in the admin panel.</p>
+            {% endif %}
+        </section>
+
+       <!-- Admin Proof Section -->
+<section class="admin-proof-section">
+    <h2>Admin Proof</h2>
+    <div class="admin-proof-container">
+        
+        <!-- Learning Journey Admin Proof -->
+        <div class="admin-proof-card">
+            <h3>Learning Journey Admin Proof</h3>
+            <img src="{% static 'images/journey-admin-proof.png' %}" 
+                 alt="Learning Journey Admin Proof" class="admin-proof-img">
+        </div>
+
+        <!-- About Me Admin Proof -->
+        <div class="admin-proof-card">
+            <h3>About Me Admin Proof</h3>
+            <img src="{% static 'images/aboutme-admin-proof.png' %}" 
+                 alt="About Me Admin Proof" class="admin-proof-img">
+        </div>
+    </div>
+</section>
+
+
+        <!-- Skills Learned Section -->
+       <section class="skills-section">
+    <h2>Skills & Technologies Learned</h2>
+    <div class="card-container">
+        <div class="card" data-icon="🐍">Python & Django</div>
+        <div class="card" data-icon="💻">MVT Architecture</div>
+        <div class="card" data-icon="🗄️">Database Design</div>
+        <div class="card" data-icon="🌐">HTML & CSS</div>
+        <div class="card" data-icon="🛠️">Admin Management</div>
+        <div class="card" data-icon="🔗">Routing & URLs</div>
+    </div>
+</section>
+
+
+        <!-- Reflection Section -->
+        <section class="reflection-section">
+            <h2>Reflection</h2>
+            <p>
+                Working on this project helped me understand how web applications function behind the scenes. 
+                The Django framework made it easier to structure my code and separate logic from design. 
+                Seeing my entries appear on the web page after adding them in the admin panel gave me a 
+                real sense of achievement. I feel more confident tackling full-stack projects now.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© {{ current_year }} My Learning Journey | Built with ❤️ using Django</p>
+    </footer>
+</body>
+</html>
